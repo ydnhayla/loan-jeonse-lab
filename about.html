@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소개 — 전월세·대출 갈아타기 계산소</title>
+<meta name="description" content="전월세·대출 갈아타기 계산소를 만든 이유와 원칙(무료·광고 없음·서버 전송 0건·직접 작성한 코드)을 소개합니다.">
+<link rel="canonical" href="https://ydnhayla.github.io/loan-jeonse-lab/about.html">
+<meta name="theme-color" content="#a83f2c">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/css/style.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="index.html"><span class="mark" aria-hidden="true">전</span><span>전월세·대출 갈아타기 계산소</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html#calc">계산기</a>
+      <a href="guide.html">계산 기준</a>
+      <a href="about.html" aria-current="page">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-head">
+    <h1>소개</h1>
+    <p>집을 구하거나 대출을 바꿀 때, 결정은 큰데 비교는 늘 손으로 해야 했습니다. 그 계산을 한 화면에 모아 둔 무료 도구입니다.</p>
+  </div>
+
+  <div class="wrap prose" style="max-width:900px">
+    <h2>왜 만들었나</h2>
+    <p>전세와 월세는 드는 돈의 모양이 달라 그대로 비교하기 어렵습니다. 전세는 목돈이 묶이고, 월세는 매달 나갑니다. 대출 갈아타기도 마찬가지입니다. 금리만 보면 이득처럼 보여도 중도상환수수료와 부대비용을 빼면 남는 것이 적은 경우가 많습니다.</p>
+    <p>이 도구는 그 두 가지를 <b>같은 저울</b>에 올립니다. 전월세는 월 실질 주거비로, 갈아타기는 비용을 뺀 순이익과 회수 기간으로 바꿔 보여 줍니다. 상환방식이 총이자와 DSR을 얼마나 바꾸는지도 함께 계산합니다.</p>
+
+    <h2>원칙</h2>
+    <ul>
+      <li><b>무료입니다.</b> 회원가입도, 결제도 없습니다. 서버 비용이 들지 않는 정적 사이트로 돌아갑니다.</li>
+      <li><b>값은 브라우저를 떠나지 않습니다.</b> 입력한 금액은 이 브라우저의 저장 공간에만 남고 서버로 전송되지 않습니다. 광고·추적 스크립트도 넣지 않았습니다.</li>
+      <li><b>직접 만들었습니다.</b> 화면·코드·이미지·문구를 외부 라이브러리 없이 직접 작성했습니다. 폰트도 시스템 폰트만 씁니다.</li>
+      <li><b>과장하지 않습니다.</b> '무조건 유리하다'고 말하지 않습니다. 계산에 넣지 않은 항목과 한계를 <a href="guide.html">계산 기준</a>에 적어 두었습니다.</li>
+      <li><b>권유하지 않습니다.</b> 특정 금융상품이나 집을 추천하지 않고, 대출 중개나 계약을 하지 않습니다.</li>
+    </ul>
+
+    <h2>누가 만들었나</h2>
+    <p>회사와 집에서 반복되는 일을 줄이는 도구를 만드는 <b>리차드</b>가 만들었습니다. 같은 곳에서 월급계산소, 해지바로, 거절의 품격, 비밀번호 스튜디오, 파일명 규칙소, 만료일 지킴이, 퇴직·실업급여 계산소, 연말정산 미리계산소, 고정비·구독 누수 진단소를 함께 운영하고 있습니다. 아래 링크에서 볼 수 있습니다.</p>
+
+    <h2>숫자를 읽는 방법</h2>
+    <ol>
+      <li><b>결과는 '지금 입력한 조건'의 답입니다.</b> 금리가 0.5%p만 움직여도 순위가 바뀔 수 있습니다. 조건을 바꿔 몇 번 계산해 보세요.</li>
+      <li><b>작은 차이는 결정적이지 않습니다.</b> 월 1만원 차이로 이사와 대출을 결정하지는 않습니다. 다만 5년 누적은 60만원이 됩니다.</li>
+      <li><b>마지막 확인은 계약서와 상담에서.</b> 이 도구의 숫자로 조건을 비교하고, 실제 금리·수수료·한도는 금융사에서 확인하세요.</li>
+    </ol>
+
+    <h2>문의·오류 신고</h2>
+    <p>계산이 이상하거나 문구가 틀렸다고 느껴지면 <a href="https://richard-automation.blogspot.com/" rel="noopener noreferrer" target="_blank">블로그</a>의 해당 글 댓글로 알려 주세요. 어떤 값을 넣었을 때 무엇이 나왔는지 적어 주시면 산식을 확인해 고치겠습니다.</p>
+
+    <div class="box">
+      <b>면책.</b> 이 사이트의 계산은 참고용이며 법률·세무·금융 자문이 아닙니다. 계산 결과에 따른 결정과 그 결과는 이용자에게 있습니다.
+    </div>
+
+    <a class="backlink" href="index.html#calc">← 계산기로 돌아가기</a>
+  </div>
+
+  <!-- rv-verse:start (리차드 실무 & K-헤리티지 유니버스) -->
+  <section class="rv-verse">
+    <div class="rv-verse__card">
+      <p class="rv-verse__eyebrow"><i aria-hidden="true"></i><span>리차드 실무 &amp; K-헤리티지 유니버스</span></p>
+      <h2 class="rv-verse__title">같이 쓰면 좋은 실무 도구</h2>
+      <p class="rv-verse__desc">회사와 집에서 반복되는 일을 줄이려고 직접 만든 무료 도구입니다. 서버로 보내는 값 없이 브라우저 안에서만 동작하고, 광고·추적 스크립트를 넣지 않았습니다.</p>
+      <ul class="rv-verse__grid">
+        <li><a href="https://ydnhayla.github.io/paycheck-lab/" rel="noopener noreferrer" target="_blank"><strong><span>월급계산소</span></strong><span>실수령액·퇴직금·연차 계산</span></a></li>
+        <li><a href="https://ydnhayla.github.io/cancel-guide/" rel="noopener noreferrer" target="_blank"><strong><span>해지바로</span></strong><span>구독 15종 공식 해지 링크</span></a></li>
+        <li><a href="https://ydnhayla.github.io/polite-no/" rel="noopener noreferrer" target="_blank"><strong><span>거절의 품격</span></strong><span>상황별 정중한 거절 멘트</span></a></li>
+        <li><a href="https://ydnhayla.github.io/pw-studio/" rel="noopener noreferrer" target="_blank"><strong><span>비밀번호 스튜디오</span></strong><span>사이트 규칙에 맞는 비밀번호</span></a></li>
+        <li><a href="https://ydnhayla.github.io/naming-rule/" rel="noopener noreferrer" target="_blank"><strong><span>파일명 규칙소</span></strong><span>팀 표준 파일명·폴더 규칙</span></a></li>
+        <li><a href="https://ydnhayla.github.io/dday-keeper/" rel="noopener noreferrer" target="_blank"><strong><span>만료일 지킴이</span></strong><span>기프티콘·쿠폰 D-Day 관리</span></a></li>
+        <li><a href="https://ydnhayla.github.io/exit-benefit-lab/" rel="noopener noreferrer" target="_blank"><strong><span>퇴직·실업급여 계산소</span></strong><span>퇴직금·실업급여·연차수당</span></a></li>
+        <li><a href="https://ydnhayla.github.io/year-end-tax-lab/" rel="noopener noreferrer" target="_blank"><strong><span>연말정산 미리계산소</span></strong><span>환급액·공제 한도·12월 절세</span></a></li>
+        <li><a href="https://ydnhayla.github.io/sub-audit-lab/" rel="noopener noreferrer" target="_blank"><strong><span>고정비·구독 누수 진단소</span></strong><span>새는 구독료 진단·해지 절약</span></a></li>
+        <li><a href="https://ydnhayla.github.io/loan-jeonse-lab/" rel="noopener noreferrer" target="_blank"><strong><span>전월세·대출 갈아타기 계산소</span><em class="rv-verse__now">여기</em></strong><span>전세 vs 월세·갈아타기 손익</span></a></li>
+      </ul>
+      <p class="rv-verse__more"><span>더 보기</span><a href="https://richard-automation.blogspot.com/" rel="noopener noreferrer" target="_blank">블로그 · 업무 자동화 실전 노트</a><a href="https://yongdonglee.gumroad.com/" rel="noopener noreferrer" target="_blank">Gumroad · 프롬프트·템플릿</a><a href="https://yongdonglee.itch.io/" rel="noopener noreferrer" target="_blank">itch.io · 게임 &amp; 에셋</a></p>
+      <p class="rv-verse__note">진행 중인 프로젝트 · 새 도구는 블로그에 먼저 소개합니다.</p>
+    </div>
+  </section>
+  <!-- rv-verse:end -->
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <div>
+      <a class="logo" href="index.html"><span class="mark" aria-hidden="true">전</span><span>전월세·대출 갈아타기 계산소</span></a>
+      <p class="footer-note"><strong>기준:</strong> 사용자가 입력한 값을 더하고 나누는 참고용 시뮬레이션입니다. 이 도구는 대출·계약을 권유하거나 중개하지 않습니다. 결정 전에 금융사 상담과 계약서를 확인하세요.</p>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">계산기</a>
+      <a href="guide.html">계산 기준</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

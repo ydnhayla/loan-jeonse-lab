@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>계산 기준 — 전월세·대출 갈아타기 계산소</title>
+<meta name="description" content="전세 vs 월세 손익분기, 대출 갈아타기 손익분기, 상환방식별 총이자와 간이 DSR의 산식과 예시, 이 도구가 반영하지 않는 항목을 정리했습니다.">
+<link rel="canonical" href="https://ydnhayla.github.io/loan-jeonse-lab/guide.html">
+<meta name="theme-color" content="#a83f2c">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/css/style.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="index.html"><span class="mark" aria-hidden="true">전</span><span>전월세·대출 갈아타기 계산소</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html#calc">계산기</a>
+      <a href="guide.html" aria-current="page">계산 기준</a>
+      <a href="about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-head">
+    <h1>계산 기준</h1>
+    <p>세 계산기가 어떤 숫자를 어떻게 더하고 나누는지 적어 두었습니다. 결과가 이상하게 느껴질 때 이 페이지의 산식에 값을 넣어 직접 확인해 보세요.</p>
+  </div>
+
+  <div class="wrap prose" style="max-width:900px">
+    <div class="box gold">
+      <b>먼저 읽어 주세요.</b> 이 도구는 사용자가 입력한 값을 더하고 나누는 <b>참고용 시뮬레이션</b>입니다. 금리·수수료·DSR 기준은 금융사와 정책에 따라 달라지고, 실제 심사·세무·계약 조건과 다를 수 있습니다. 대출이나 계약을 권유·중개하지 않습니다.
+    </div>
+
+    <h2>① 전세 vs 월세 — 월 실질 주거비</h2>
+    <p>전세는 목돈이 들고 월세는 매달 나갑니다. 성격이 달라 그대로 견주기 어려우므로, 둘 다 <b>한 달에 드는 비용</b>으로 바꿔 같은 저울에 올립니다.</p>
+    <div class="formula">전세대출 = 전세 보증금 × 대출 비중
+자기자본 = 전세 보증금 − 전세대출
+전세 월 주거비 = 전세대출 × (금리 ÷ 12) + 자기자본 × (예금금리 ÷ 12) + 전세 관리비
+월세 월 주거비 = 월세 + 월세 관리비 + 월세 보증금 × (예금금리 ÷ 12)
+차이 = 전세 월 주거비 − 월세 월 주거비</div>
+    <p>차이가 <b>양수면 전세가 더 비싸고</b>, 음수면 월세가 더 비쌉니다. 절댓값이 월 1만원 이내면 '거의 같음'으로 표시합니다.</p>
+
+    <h3>손익분기 전세대출 금리</h3>
+    <p>전세 주거비와 월세 주거비가 같아지는 전세대출 금리입니다. 금리를 미지수로 두고 두 식을 같게 놓으면 아래처럼 정리됩니다.</p>
+    <div class="formula">손익분기 금리(%) = (월세 월 주거비 − 자기자본 기회비용 − 전세 관리비) × 12 ÷ 전세대출 × 100</div>
+    <p>대출 비중이 0%면 비교할 대출이 없으므로 계산하지 않습니다. 값이 0% 아래로 내려가면 전세대출을 아무리 싸게 받아도 전세가 유리해지지 않는 구조입니다.</p>
+
+    <h3>예시 (계산기의 '예시로 채우기' 값)</h3>
+    <div class="table-wrap card">
+      <table class="tbl">
+        <thead><tr><th scope="col">항목</th><th scope="col">값</th><th scope="col" class="num">계산</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">전세 보증금</th><td>3억원</td><td class="num">-</td></tr>
+          <tr><th scope="row">전세대출</th><td>보증금의 80%</td><td class="num">2억 4,000만원</td></tr>
+          <tr><th scope="row">전세대출 이자</th><td>연 3.4%</td><td class="num">680,000원/월</td></tr>
+          <tr><th scope="row">자기자본 기회비용</th><td>6,000만원 × 연 3.0%</td><td class="num">150,000원/월</td></tr>
+          <tr><th scope="row">전세 관리비</th><td>70,000원</td><td class="num">70,000원/월</td></tr>
+          <tr class="hl"><th scope="row">전세 월 주거비</th><td colspan="2" class="num">900,000원</td></tr>
+          <tr><th scope="row">월세</th><td>보증금 3,000만원 · 월 650,000원 · 관리비 80,000원</td><td class="num">805,000원/월</td></tr>
+          <tr class="hl"><th scope="row">차이</th><td colspan="2" class="num">전세가 95,000원 비쌈 → 월세 유리</td></tr>
+          <tr><th scope="row">손익분기 금리</th><td colspan="2" class="num">2.925% (지금 3.4%보다 낮아야 전세 유리)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>이 계산이 반영하지 않는 것</h3>
+    <ul>
+      <li>취득세·재산세·종합부동산세 등 세금, 전세보증금 반환보증료</li>
+      <li>이사비·중개보수·청소·수리비, 관리비에 포함된 항목의 차이</li>
+      <li>전세대출의 만기·변동금리, 보증금 반환 시점과 위험</li>
+      <li>월세의 갱신 조건(2년 후 인상률), 전세의 재계약 보증금 인상</li>
+    </ul>
+    <p>예금금리는 '보증금을 묶어 두는 비용'을 재는 잣대일 뿐입니다. 실제로 그 돈을 예금에 넣지 않더라도, 다른 곳에 쓸 수 있었던 돈이라는 뜻에서 같은 방식으로 계산합니다.</p>
+
+    <h2>② 대출 갈아타기 — 이자 절감과 회수 기간</h2>
+    <p>기존 대출과 신규 대출의 <b>상환 스케줄을 같은 조건으로</b> 만들어 비교합니다. 남은 잔액, 남은 기간, 상환방식이 같다고 가정하고 금리만 바꿉니다.</p>
+    <div class="formula">원리금균등 월 상환액 = 원금 × r ÷ (1 − (1 + r)^−n)   (r = 연금리 ÷ 12, n = 개월)
+이자 절감 = 기존 총이자 − 신규 총이자
+비용 = 남은 잔액 × 중도상환수수료율 + 부대비용
+순이익 = 이자 절감 − 비용
+손익분기 = 매달 (기존 이자 − 신규 이자)를 누적해 비용을 처음 넘는 달</div>
+    <p>잔액이 줄어들면 매달 아끼는 이자도 줄어듭니다. 그래서 손익분기는 <b>비용 ÷ 첫 달 절감액</b>보다 길게 나옵니다. 이 도구는 매달 누적해 정확한 달을 찾습니다.</p>
+
+    <h3>예시</h3>
+    <div class="table-wrap card">
+      <table class="tbl">
+        <thead><tr><th scope="col">항목</th><th scope="col">값</th><th scope="col" class="num">결과</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">남은 잔액·기간</th><td>2억 5,000만원 · 20년</td><td class="num">-</td></tr>
+          <tr><th scope="row">금리</th><td>4.5% → 3.7%</td><td class="num">-</td></tr>
+          <tr><th scope="row">월 상환액</th><td>원리금균등</td><td class="num">1,581,623원 → 1,475,724원</td></tr>
+          <tr><th scope="row">총이자</th><td>20년</td><td class="num">1억 2,959만원 → 1억 417만원</td></tr>
+          <tr><th scope="row">절감</th><td>-</td><td class="num">25,415,937원</td></tr>
+          <tr><th scope="row">비용</th><td>수수료 1.2% + 부대비용 45만원</td><td class="num">3,450,000원</td></tr>
+          <tr class="hl"><th scope="row">순이익</th><td colspan="2" class="num">21,965,937원 · 22개월(1년 10개월) 뒤부터 이득</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="foot-note">화면의 '예시로 채우기'는 부대비용을 45만원으로 넣습니다. 숫자가 조금 다르면 그 값 때문입니다.</p>
+
+    <h3>수수료와 부대비용</h3>
+    <p>중도상환수수료는 보통 <b>대출 실행일부터 3년 이내</b> 상환할 때 부과되고, 경과 기간에 따라 면제 폭이 커집니다. 상품·금융사별로 계산식이 달라 이 도구는 <b>잔액 × 수수료율</b>로 단순화했습니다. 은행 앱의 '중도상환 예상 수수료'나 상담으로 정확한 금액을 확인해 부대비용에 더하세요.</p>
+    <p>부대비용에는 인지세, 근저당 설정·말소 비용, 감정평가료, 신규 대출 취급수수료 등이 들어갑니다. 금액은 금융사와 상품에 따라 다릅니다.</p>
+
+    <h2>③ 상환방식과 간이 DSR</h2>
+    <p>같은 금액·금리·기간에서 상환방식만 바꿔 비교합니다.</p>
+    <div class="formula">원리금균등: 매달 같은 금액 (원금 비중이 점점 커짐)
+원금균등: 매달 원금 = 대출액 ÷ 기간, 이자는 남은 원금에 붙음
+만기일시: 매달 이자만, 만기에 원금 전액
+총이자(원금균등) = 대출액 × r × (n + 1) ÷ 2
+총이자(만기일시) = 대출액 × r × n</div>
+
+    <h3>간이 DSR</h3>
+    <div class="formula">간이 DSR(%) = (신규 대출 1년차 원리금 + 기존 대출 연간 원리금) ÷ 연소득 × 100
+DSR 40% 기준 추가 여력 = 연소득 × 0.40 − 기존 대출 연간 원리금
+대출 여력 = 여력 ÷ 12를 매달 갚는 원리금균등 대출의 현재가치</div>
+    <p>1년차 원리금은 원리금균등·원금균등 모두 1~12회차 납입액 합계로 잡습니다. 만기일시는 이자 12개월에 <b>원금을 만기로 나눈 연 원금상환액</b>을 더합니다(원금을 만기에 한 번에 갚는 구조라도 심사에서는 나눠서 봅니다).</p>
+    <p>스트레스 금리는 은행 심사에서 금리에 더해 보는 가산금리입니다. 기본 제안값 0.75%p는 참고값이며, 지역·상품·시기별로 0~1.5%p까지 다르게 적용됩니다. 실제 조건은 금융사에 확인하세요.</p>
+
+    <h3>예시</h3>
+    <div class="table-wrap card">
+      <table class="tbl">
+        <thead><tr><th scope="col">방식</th><th scope="col" class="num">첫 달</th><th scope="col" class="num">총이자</th><th scope="col" class="num">1년차 원리금</th><th scope="col" class="num">DSR (연소득 6,000만원)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">원금균등</th><td class="num">1,833,333원</td><td class="num">1억 8,050만원</td><td class="num">21,816,667원</td><td class="num">36.4%</td></tr>
+          <tr class="hl"><th scope="row">원리금균등</th><td class="num">1,432,246원</td><td class="num">2억 1,561만원</td><td class="num">17,186,951원</td><td class="num">28.6%</td></tr>
+          <tr><th scope="row">만기일시</th><td class="num">1,000,000원</td><td class="num">3억 6,000만원</td><td class="num">22,000,000원</td><td class="num">36.7%</td></tr>
+        </tbody>
+      </table>
+      <p class="foot-note">대출 3억원 · 연 4.0% · 30년 기준. 스트레스 금리 0.75%p를 더하면 원리금균등 DSR은 31.3%가 됩니다.</p>
+    </div>
+
+    <h3>이 도구가 반영하지 않는 것</h3>
+    <ul>
+      <li>금융사별 실제 DSR 산정 방식(대출 종류별 가중, 신용대출 연간 원리금 환산, 카드론·리스 등)</li>
+      <li>주택담보대출의 LTV·DTI 규제, 지역별·주택 수별 한도</li>
+      <li>변동금리 전환, 금리 상한·하한, 중도상환 시점별 수수료</li>
+      <li>이자 상환액의 소득공제·세액공제, 취득세·보유세</li>
+    </ul>
+
+    <div class="box warn">
+      <b>결정 전에 확인하세요.</b> 이 페이지의 숫자는 조건을 비교하기 위한 것입니다. 실제 금리·한도·수수료는 금융사 심사와 계약서에서 확정됩니다. 특히 중도상환수수료와 DSR은 금액 차이가 크게 날 수 있으니, 상담할 때 이 계산 결과를 보여 주고 정확한 값을 확인하세요.
+    </div>
+
+    <a class="backlink" href="index.html#calc">← 계산기로 돌아가기</a>
+  </div>
+
+  <!-- rv-verse:start (리차드 실무 & K-헤리티지 유니버스) -->
+  <section class="rv-verse">
+    <div class="rv-verse__card">
+      <p class="rv-verse__eyebrow"><i aria-hidden="true"></i><span>리차드 실무 &amp; K-헤리티지 유니버스</span></p>
+      <h2 class="rv-verse__title">같이 쓰면 좋은 실무 도구</h2>
+      <p class="rv-verse__desc">회사와 집에서 반복되는 일을 줄이려고 직접 만든 무료 도구입니다. 서버로 보내는 값 없이 브라우저 안에서만 동작하고, 광고·추적 스크립트를 넣지 않았습니다.</p>
+      <ul class="rv-verse__grid">
+        <li><a href="https://ydnhayla.github.io/paycheck-lab/" rel="noopener noreferrer" target="_blank"><strong><span>월급계산소</span></strong><span>실수령액·퇴직금·연차 계산</span></a></li>
+        <li><a href="https://ydnhayla.github.io/cancel-guide/" rel="noopener noreferrer" target="_blank"><strong><span>해지바로</span></strong><span>구독 15종 공식 해지 링크</span></a></li>
+        <li><a href="https://ydnhayla.github.io/polite-no/" rel="noopener noreferrer" target="_blank"><strong><span>거절의 품격</span></strong><span>상황별 정중한 거절 멘트</span></a></li>
+        <li><a href="https://ydnhayla.github.io/pw-studio/" rel="noopener noreferrer" target="_blank"><strong><span>비밀번호 스튜디오</span></strong><span>사이트 규칙에 맞는 비밀번호</span></a></li>
+        <li><a href="https://ydnhayla.github.io/naming-rule/" rel="noopener noreferrer" target="_blank"><strong><span>파일명 규칙소</span></strong><span>팀 표준 파일명·폴더 규칙</span></a></li>
+        <li><a href="https://ydnhayla.github.io/dday-keeper/" rel="noopener noreferrer" target="_blank"><strong><span>만료일 지킴이</span></strong><span>기프티콘·쿠폰 D-Day 관리</span></a></li>
+        <li><a href="https://ydnhayla.github.io/exit-benefit-lab/" rel="noopener noreferrer" target="_blank"><strong><span>퇴직·실업급여 계산소</span></strong><span>퇴직금·실업급여·연차수당</span></a></li>
+        <li><a href="https://ydnhayla.github.io/year-end-tax-lab/" rel="noopener noreferrer" target="_blank"><strong><span>연말정산 미리계산소</span></strong><span>환급액·공제 한도·12월 절세</span></a></li>
+        <li><a href="https://ydnhayla.github.io/sub-audit-lab/" rel="noopener noreferrer" target="_blank"><strong><span>고정비·구독 누수 진단소</span></strong><span>새는 구독료 진단·해지 절약</span></a></li>
+        <li><a href="https://ydnhayla.github.io/loan-jeonse-lab/" rel="noopener noreferrer" target="_blank"><strong><span>전월세·대출 갈아타기 계산소</span><em class="rv-verse__now">여기</em></strong><span>전세 vs 월세·갈아타기 손익</span></a></li>
+      </ul>
+      <p class="rv-verse__more"><span>더 보기</span><a href="https://richard-automation.blogspot.com/" rel="noopener noreferrer" target="_blank">블로그 · 업무 자동화 실전 노트</a><a href="https://yongdonglee.gumroad.com/" rel="noopener noreferrer" target="_blank">Gumroad · 프롬프트·템플릿</a><a href="https://yongdonglee.itch.io/" rel="noopener noreferrer" target="_blank">itch.io · 게임 &amp; 에셋</a></p>
+      <p class="rv-verse__note">진행 중인 프로젝트 · 새 도구는 블로그에 먼저 소개합니다.</p>
+    </div>
+  </section>
+  <!-- rv-verse:end -->
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <div>
+      <a class="logo" href="index.html"><span class="mark" aria-hidden="true">전</span><span>전월세·대출 갈아타기 계산소</span></a>
+      <p class="footer-note"><strong>기준:</strong> 사용자가 입력한 값을 더하고 나누는 참고용 시뮬레이션입니다. 금리·수수료·DSR 기준은 금융사와 정책에 따라 달라지고, 실제 심사·세무·계약 조건과 다를 수 있습니다. 이 도구는 대출·계약을 권유하거나 중개하지 않습니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">계산기</a>
+      <a href="guide.html">계산 기준</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

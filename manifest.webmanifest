@@ -1,0 +1,15 @@
+{
+  "name": "전월세·대출 갈아타기 계산소",
+  "short_name": "전월세 갈아타기",
+  "description": "전세 vs 월세 월 실질 주거비와 손익분기 금리, 대출 갈아타기 순이익과 회수 기간, 상환방식별 총이자와 간이 DSR을 계산합니다.",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f1e3",
+  "theme_color": "#a83f2c",
+  "icons": [
+    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

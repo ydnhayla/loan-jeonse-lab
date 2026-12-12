@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="전월세·대출 갈아타기 계산소">
+  <rect width="64" height="64" rx="14" fill="#a83f2c"/>
+  <rect x="7" y="7" width="50" height="50" rx="8" fill="none" stroke="#f6e7c8" stroke-width="2.6"/>
+  <path d="M15 31l9-9h7l9 9" fill="none" stroke="#f6e7c8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M19 31v18h17V31" fill="none" stroke="#f6e7c8" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M25 49v-8h5v8" fill="none" stroke="#f6e7c8" stroke-width="2.4"/>
+  <path d="M39 22h10M46 19l3 3-3 3" fill="none" stroke="#c1913a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M49 31H39M42 28l-3 3 3 3" fill="none" stroke="#c1913a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

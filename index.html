@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if (location.search.indexOf('errcheck=1') > -1) { window.__errs = []; window.addEventListener('error', function (e) { window.__errs.push(String(e.message)); }); window.addEventListener('unhandledrejection', function (e) { window.__errs.push(String(e.reason)); }); }</script>
+<title>전월세·대출 갈아타기 계산소 | 전세 vs 월세, 대출 갈아타기 손익 — Loan &amp; Jeonse Lab</title>
+<meta name="description" content="전세와 월세의 월 실질 주거비·손익분기 전세대출 금리를 계산하고, 주담대·신용대출 갈아타기의 이자 절감·수수료·손익분기를 비교합니다. 상환방식과 간이 DSR까지 한 화면에서. 회원가입·광고 없이 무료, 입력값은 서버로 전송되지 않습니다.">
+<link rel="canonical" href="https://ydnhayla.github.io/loan-jeonse-lab/">
+<meta name="theme-color" content="#a83f2c">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="전월세·대출 갈아타기 계산소">
+<meta property="og:title" content="전월세·대출 갈아타기 계산소 — 전세 vs 월세, 갈아타기 손익 3분 계산">
+<meta property="og:description" content="보증금·월세·대출금리를 넣으면 월 실질 주거비와 손익분기 금리를, 잔액·금리를 넣으면 갈아타기 순이익과 회수 기간을 계산합니다.">
+<meta property="og:url" content="https://ydnhayla.github.io/loan-jeonse-lab/">
+<meta property="og:image" content="https://ydnhayla.github.io/loan-jeonse-lab/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/css/style.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ydnhayla.github.io/loan-jeonse-lab/#app",
+      "name": "전월세·대출 갈아타기 계산소",
+      "alternateName": "Loan & Jeonse Lab",
+      "url": "https://ydnhayla.github.io/loan-jeonse-lab/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko",
+      "description": "전세와 월세의 월 실질 주거비와 손익분기 전세대출 금리를 계산하고, 대출 갈아타기의 이자 절감·수수료·손익분기, 상환방식별 총이자와 간이 DSR을 비교하는 무료 도구.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": ["전세 vs 월세 월 실질 주거비", "손익분기 전세대출 금리", "대출 갈아타기 이자 절감·순이익", "손익분기 개월", "상환 스케줄 비교", "상환방식 3종 비교", "간이 DSR과 대출 여력"]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ydnhayla.github.io/loan-jeonse-lab/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "전세와 월세 중 무엇이 유리한지 어떻게 판단하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "전세는 대출이자와 보증금의 기회비용(묶인 돈을 예금에 넣었을 때 받을 이자)을, 월세는 월세와 보증금의 기회비용을 더해 월 실질 주거비로 비교합니다. 관리비도 함께 넣습니다. 금액이 작은 쪽이 유리하고, 차이가 월 1만원 이내면 거의 같다고 봅니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "손익분기 전세대출 금리가 무슨 뜻인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "전세 주거비와 월세 주거비가 같아지는 전세대출 금리입니다. 실제 전세대출 금리가 이 값보다 낮으면 전세가, 높으면 월세가 유리합니다. 대출 비중이 0%이면 계산하지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "갈아타기 손익분기는 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "기존 대출과 신규 대출의 상환 스케줄을 같은 조건으로 만들어 매달 줄어드는 이자를 누적하고, 그 합이 중도상환수수료와 부대비용을 넘는 달을 찾습니다. 잔액이 줄어들면 이자 차이도 줄어들기 때문에 단순히 비용을 첫 달 절감액으로 나눈 값보다 정확합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "중도상환수수료는 어떻게 넣어야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이 도구는 남은 잔액에 수수료율을 곱한 값을 씁니다. 실제로는 대출 실행일부터 3년 이내 상환할 때 부과되고 경과 기간에 따라 면제 폭이 달라지며, 상품별로 다릅니다. 은행 앱이나 상담에서 정확한 금액을 확인해 부대비용에 더해 주세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "DSR은 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "연간 원리금 상환액을 연소득으로 나눈 비율입니다. 이 도구는 신규 대출의 1년차 원리금(만기일시는 이자 12개월 + 원금을 만기로 나눈 연 원금)에 기존 대출의 연간 원리금을 더해 계산합니다. 은행권 40%, 2금융권 50%를 참고 기준으로 표시하지만, 실제 심사는 금융사·상품·지역과 스트레스 금리에 따라 달라집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "원리금균등과 원금균등 중 무엇이 유리한가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "총이자는 원금균등이 적고, 첫 달 부담은 원리금균등이 낮습니다. 초반 현금 흐름이 빠듯하면 원리금균등, 여유가 있고 총이자를 줄이고 싶으면 원금균등이 맞습니다. 중도상환을 계획한다면 남은 원금이 빨리 줄어드는 원금균등이 유리한 경우가 많습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 정보는 어디에 저장되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이 브라우저의 저장 공간(localStorage)에만 저장되고 서버로 전송되지 않습니다. 광고·추적 스크립트도 넣지 않았습니다. 초기화 버튼으로 언제든 지울 수 있고, 시크릿 모드에서는 창을 닫으면 사라집니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#calc">계산기로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="index.html"><span class="mark" aria-hidden="true">전</span><span>전월세·대출 갈아타기 계산소</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#calc" aria-current="page">계산기</a>
+      <a href="guide.html">계산 기준</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap hero">
+    <p class="eyebrow"><span class="diamond" aria-hidden="true"></span>LOAN &amp; JEONSE LAB</p>
+    <h1>전세로 갈까, 월세로 갈까 —<br><span class="accent">숫자로 먼저</span> 확인하세요</h1>
+    <p class="lead">보증금·월세·대출금리를 넣으면 <b>월 실질 주거비</b>와 <b>손익분기 전세대출 금리</b>를, 잔액과 금리를 넣으면 <b>갈아타기 순이익</b>과 <b>회수 기간</b>을 계산합니다. 상환방식별 총이자와 간이 DSR까지 한 화면에서 비교합니다.</p>
+    <div class="chips">
+      <span class="chip"><b>3</b> 가지 계산기</span>
+      <span class="chip"><b>0</b> 원 · 회원가입 없음</span>
+      <span class="chip"><b>0</b> 건 서버 전송</span>
+      <span class="chip">입력값은 브라우저에만</span>
+    </div>
+    <p class="disclaimer"><strong>참고용 시뮬레이션입니다.</strong> 금리·수수료·DSR 기준은 금융사와 정책에 따라 달라지고, 실제 심사·세무·계약 조건과 다를 수 있습니다. 이 도구는 계약이나 대출을 권유하지 않으며, 결정 전에 금융사 상담과 계약서를 확인하세요.</p>
+  </section>
+
+  <section class="wrap calc" id="calc">
+    <div class="tabs" role="tablist" aria-label="계산기 선택">
+      <button class="tab is-on" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1" data-tab="1">
+        <span class="tab__no">①</span><span class="tab__name">전세 vs 월세</span><span class="tab__sub">주거비·손익분기 금리</span>
+      </button>
+      <button class="tab" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" data-tab="2" tabindex="-1">
+        <span class="tab__no">②</span><span class="tab__name">대출 갈아타기</span><span class="tab__sub">이자 절감·회수 기간</span>
+      </button>
+      <button class="tab" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" data-tab="3" tabindex="-1">
+        <span class="tab__no">③</span><span class="tab__name">상환방식·DSR</span><span class="tab__sub">원리금균등 vs 원금균등</span>
+      </button>
+    </div>
+
+    <!-- ================= ① 전세 vs 월세 ================= -->
+    <section class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
+      <div class="calc-grid">
+        <form class="card" id="form-1" novalidate>
+          <h2>전세와 월세를 나란히 넣어 주세요</h2>
+          <p class="hint">같은 집, 같은 기간을 가정합니다. 보증금과 월세는 실제 계약 조건을, 금리는 지금 받을 수 있는 조건을 넣으세요.</p>
+
+          <h3><span class="step-no">1</span>전세 — 보증금과 전세대출</h3>
+          <div class="field">
+            <label for="j-deposit">전세 보증금</label>
+            <div class="unit-row"><input type="text" class="money has-unit" id="j-deposit" inputmode="numeric" placeholder="300,000,000"><span class="unit">원</span></div>
+            <span class="sub">집주인에게 맡기는 금액입니다.</span>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="j-share">전세대출 비중</label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="j-share" inputmode="numeric" placeholder="80" maxlength="3"><span class="unit">%</span></div>
+              <span class="sub">보증금 중 대출로 채우는 비율</span>
+            </div>
+            <div class="field">
+              <label for="j-rate">전세대출 금리 <span class="tag">연</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="j-rate" inputmode="decimal" placeholder="3.4" maxlength="6"><span class="unit">%</span></div>
+              <span class="sub">보증기관 보증료 포함 금리</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="j-fee">전세 관리비 <span class="tag">월</span></label>
+            <div class="unit-row"><input type="text" class="money has-unit" id="j-fee" inputmode="numeric" placeholder="70,000"><span class="unit">원</span></div>
+          </div>
+
+          <h3><span class="step-no">2</span>월세 — 보증금과 월세</h3>
+          <div class="row2">
+            <div class="field">
+              <label for="w-deposit">월세 보증금</label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="w-deposit" inputmode="numeric" placeholder="30,000,000"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="w-rent">월세</label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="w-rent" inputmode="numeric" placeholder="650,000"><span class="unit">원</span></div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="w-fee">월세 관리비 <span class="tag">월</span></label>
+            <div class="unit-row"><input type="text" class="money has-unit" id="w-fee" inputmode="numeric" placeholder="80,000"><span class="unit">원</span></div>
+          </div>
+
+          <h3><span class="step-no">3</span>공통 — 기회비용과 기간</h3>
+          <div class="row2">
+            <div class="field">
+              <label for="dep-rate">예금금리 <span class="tag">연·기회비용</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="dep-rate" inputmode="decimal" placeholder="3.0" maxlength="6"><span class="unit">%</span></div>
+              <span class="sub">보증금을 묶어 두는 비용</span>
+            </div>
+            <div class="field">
+              <label for="years">비교 기간</label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="years" inputmode="numeric" placeholder="2" maxlength="2"><span class="unit">년</span></div>
+              <span class="sub">전월세 계약은 보통 2년</span>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-ghost" type="button" id="demo-1">예시로 채우기</button>
+            <button class="btn btn-ghost" type="button" id="reset-1">초기화</button>
+            <button class="btn btn-ghost" type="button" id="print-1">인쇄·PDF</button>
+          </div>
+        </form>
+
+        <div class="stack">
+          <div class="card result" id="r1" aria-live="polite">
+            <div class="res-head"><p class="res-label">전세 vs 월세</p><span class="res-tag" id="r1-tag">대기 중</span></div>
+            <p class="res-big" id="r1-big" style="font-size:26px;color:var(--ink-2)">금액을 넣으면 비교가 시작됩니다</p>
+            <p class="res-sub" id="r1-sub">왼쪽에 전세와 월세 조건을 넣어 주세요.</p>
+            <div class="res-divider" id="r1-divider" hidden></div>
+            <dl class="kv" id="r1-kv" hidden></dl>
+            <div class="bar-compare" id="r1-chart" aria-label="전세와 월세 월 주거비 구성" hidden></div>
+            <details class="bd" id="r1-acc-wrap" hidden>
+              <summary>기간별 누적 주거비</summary>
+              <div class="table-wrap"><table class="tbl" id="r1-acc"><caption>선택한 기간까지 누적한 주거비(관리비 포함)</caption></table></div>
+            </details>
+            <ul class="advice" id="r1-notes" hidden></ul>
+            <div class="actions no-print" id="r1-actions" hidden>
+              <button class="btn btn-primary" type="button" id="copy-1">결과 복사</button>
+              <button class="btn btn-ghost" type="button" id="card-1">요약 이미지 저장</button>
+            </div>
+          </div>
+          <div class="card card-preview no-print" id="r1-preview" hidden>
+            <h2>요약 이미지 미리보기</h2>
+            <p class="hint">인스타·스레드·카톡에 붙일 1080×1350 이미지입니다. 값은 이 화면의 입력에서만 나옵니다.</p>
+            <canvas id="canvas-1" width="1080" height="1350" aria-label="전월세 비교 요약 이미지"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ② 대출 갈아타기 ================= -->
+    <section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0" hidden>
+      <div class="calc-grid">
+        <form class="card" id="form-2" novalidate>
+          <h2>지금 대출과 새 대출을 넣어 주세요</h2>
+          <p class="hint">주담대·신용대출 모두 같은 방식으로 계산합니다. 갈아타기는 기존 대출을 먼저 상환하고 새 대출로 바꾸는 것을 가정합니다.</p>
+
+          <h3><span class="step-no">1</span>기존 대출 — 잔액과 금리</h3>
+          <div class="field">
+            <label for="b-balance">남은 잔액</label>
+            <div class="unit-row"><input type="text" class="money has-unit" id="b-balance" inputmode="numeric" placeholder="250,000,000"><span class="unit">원</span></div>
+          </div>
+          <div class="field">
+            <label for="b-months">남은 기간 <span class="tag">개월</span></label>
+            <div class="unit-row"><input type="text" class="money has-unit" id="b-months" inputmode="numeric" placeholder="240" maxlength="3"><span class="unit">개월</span></div>
+            <span class="sub">20년 = 240개월 · 30년 = 360개월</span>
+            <div class="mini-chips" role="group" aria-label="남은 기간 빠른 선택">
+              <button class="qchip" type="button" data-months="60">5년</button>
+              <button class="qchip" type="button" data-months="120">10년</button>
+              <button class="qchip" type="button" data-months="240">20년</button>
+              <button class="qchip" type="button" data-months="360">30년</button>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="b-old">기존 금리 <span class="tag">연</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="b-old" inputmode="decimal" placeholder="4.5" maxlength="6"><span class="unit">%</span></div>
+            </div>
+            <div class="field">
+              <label for="b-new">신규 금리 <span class="tag">연</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="b-new" inputmode="decimal" placeholder="3.7" maxlength="6"><span class="unit">%</span></div>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="b-fee">중도상환수수료율</label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="b-fee" inputmode="decimal" placeholder="1.2" maxlength="5"><span class="unit">%</span></div>
+              <span class="sub">남은 잔액 기준</span>
+            </div>
+            <div class="field">
+              <label for="b-extra">부대비용</label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="b-extra" inputmode="numeric" placeholder="400,000"><span class="unit">원</span></div>
+              <span class="sub">인지세·설정비·감정료 등</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="b-method">상환방식</label>
+            <select id="b-method">
+              <option value="even">원리금균등 (매달 같은 금액)</option>
+              <option value="principal">원금균등 (원금을 똑같이)</option>
+            </select>
+            <span class="sub">기존·신규 대출이 같은 방식이라고 가정합니다.</span>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-ghost" type="button" id="demo-2">예시로 채우기</button>
+            <button class="btn btn-ghost" type="button" id="reset-2">초기화</button>
+            <button class="btn btn-ghost" type="button" id="print-2">인쇄·PDF</button>
+          </div>
+        </form>
+
+        <div class="stack">
+          <div class="card result" id="r2" aria-live="polite">
+            <div class="res-head"><p class="res-label">갈아타기 손익</p><span class="res-tag" id="r2-tag">대기 중</span></div>
+            <p class="res-big" id="r2-big" style="font-size:26px;color:var(--ink-2)">잔액과 금리를 넣어 주세요</p>
+            <p class="res-sub" id="r2-sub">수수료와 부대비용을 뺀 순이익을 계산합니다.</p>
+            <div class="res-divider" id="r2-divider" hidden></div>
+            <dl class="kv" id="r2-kv" hidden></dl>
+            <div class="line-chart" id="r2-chart" aria-label="누적 이자 절감과 비용" hidden></div>
+            <details class="bd" id="r2-sched-wrap" hidden>
+              <summary>연도별 상환 스케줄 비교</summary>
+              <div class="table-wrap"><table class="tbl" id="r2-sched"><caption>연도별 이자와 남은 잔액 (기존 → 신규)</caption></table></div>
+            </details>
+            <ul class="advice" id="r2-notes" hidden></ul>
+            <div class="actions no-print" id="r2-actions" hidden>
+              <button class="btn btn-primary" type="button" id="copy-2">결과 복사</button>
+              <button class="btn btn-ghost" type="button" id="card-2">요약 이미지 저장</button>
+            </div>
+          </div>
+          <div class="card card-preview no-print" id="r2-preview" hidden>
+            <h2>요약 이미지 미리보기</h2>
+            <p class="hint">갈아타기 손익을 한 장으로 정리합니다. 1080×1350 PNG.</p>
+            <canvas id="canvas-2" width="1080" height="1350" aria-label="대출 갈아타기 요약 이미지"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ③ 상환방식·DSR ================= -->
+    <section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0" hidden>
+      <div class="calc-grid">
+        <form class="card" id="form-3" novalidate>
+          <h2>대출 조건과 소득을 넣어 주세요</h2>
+          <p class="hint">같은 금액·금리·기간에서 상환방식만 바꿔 총이자와 첫 달 부담, 간이 DSR을 비교합니다.</p>
+
+          <h3><span class="step-no">1</span>대출 조건</h3>
+          <div class="field">
+            <label for="p-amount">대출 금액</label>
+            <div class="unit-row"><input type="text" class="money has-unit" id="p-amount" inputmode="numeric" placeholder="300,000,000"><span class="unit">원</span></div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="p-rate">금리 <span class="tag">연</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="p-rate" inputmode="decimal" placeholder="4.0" maxlength="6"><span class="unit">%</span></div>
+            </div>
+            <div class="field">
+              <label for="p-months">기간 <span class="tag">개월</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="p-months" inputmode="numeric" placeholder="360" maxlength="3"><span class="unit">개월</span></div>
+            </div>
+          </div>
+          <div class="mini-chips" role="group" aria-label="기간 빠른 선택">
+            <button class="qchip" type="button" data-pmonths="120">10년</button>
+            <button class="qchip" type="button" data-pmonths="240">20년</button>
+            <button class="qchip" type="button" data-pmonths="360">30년</button>
+            <button class="qchip" type="button" data-pmonths="480">40년</button>
+          </div>
+          <div class="field" style="margin-top:14px">
+            <label for="p-method">비교 기준 상환방식</label>
+            <select id="p-method">
+              <option value="even">원리금균등</option>
+              <option value="principal">원금균등</option>
+              <option value="bullet">만기일시</option>
+            </select>
+            <span class="sub">세 방식 모두 아래 표에서 함께 비교합니다.</span>
+          </div>
+
+          <h3><span class="step-no">2</span>소득 — DSR 계산용</h3>
+          <div class="row2">
+            <div class="field">
+              <label for="p-income">연소득 <span class="tag">세전</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="p-income" inputmode="numeric" placeholder="60,000,000"><span class="unit">원</span></div>
+              <span class="sub">비우면 상환액만 계산</span>
+            </div>
+            <div class="field">
+              <label for="p-other">기존 대출 연간 원리금</label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="p-other" inputmode="numeric" placeholder="0"><span class="unit">원</span></div>
+              <span class="sub">신용대출·자동차할부 등</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="p-stress">스트레스 금리 <span class="tag">가산</span></label>
+            <div class="unit-row"><input type="text" class="money has-unit" id="p-stress" inputmode="decimal" placeholder="0.75" maxlength="5"><span class="unit">%p</span></div>
+            <span class="sub">은행 심사에 쓰는 가산금리. 0으로 두면 반영하지 않습니다.</span>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-ghost" type="button" id="demo-3">예시로 채우기</button>
+            <button class="btn btn-ghost" type="button" id="reset-3">초기화</button>
+            <button class="btn btn-ghost" type="button" id="print-3">인쇄·PDF</button>
+          </div>
+        </form>
+
+        <div class="stack">
+          <div class="card result" id="r3" aria-live="polite">
+            <div class="res-head"><p class="res-label">상환방식·간이 DSR</p><span class="res-tag" id="r3-tag">대기 중</span></div>
+            <p class="res-big" id="r3-big" style="font-size:26px;color:var(--ink-2)">조건을 넣으면 비교합니다</p>
+            <p class="res-sub" id="r3-sub">금액·금리·기간을 넣어 주세요.</p>
+            <div class="res-divider" id="r3-divider" hidden></div>
+            <dl class="kv" id="r3-kv" hidden></dl>
+            <div class="bar-compare" id="r3-chart" aria-label="상환방식별 총이자 비교" hidden></div>
+            <details class="bd" id="r3-table-wrap" hidden open>
+              <summary>상환방식 3종 비교</summary>
+              <div class="table-wrap"><table class="tbl" id="r3-table"><caption>같은 금액·금리·기간에서 방식만 바꾼 결과</caption></table></div>
+            </details>
+            <ul class="advice" id="r3-notes" hidden></ul>
+            <div class="actions no-print" id="r3-actions" hidden>
+              <button class="btn btn-primary" type="button" id="copy-3">결과 복사</button>
+              <button class="btn btn-ghost" type="button" id="card-3">요약 이미지 저장</button>
+            </div>
+          </div>
+          <div class="card card-preview no-print" id="r3-preview" hidden>
+            <h2>요약 이미지 미리보기</h2>
+            <p class="hint">상환방식별 총이자와 간이 DSR을 한 장으로 정리합니다.</p>
+            <canvas id="canvas-3" width="1080" height="1350" aria-label="상환방식·DSR 요약 이미지"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="wrap section" id="criteria">
+    <h2 class="sec-title">무엇을 비교하나</h2>
+    <p class="sec-sub">세 계산기의 기준을 먼저 보면 결과를 읽기 쉽습니다. 산식과 예시는 <a href="guide.html">계산 기준</a>에 모두 적어 두었습니다.</p>
+    <div class="two-col">
+      <div class="table-wrap card">
+        <table class="tbl">
+          <caption>① 전세 vs 월세 — 월 실질 주거비</caption>
+          <thead><tr><th scope="col">구분</th><th scope="col">넣는 항목</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">전세</th><td>전세대출 이자 + 보증금 기회비용(자기자본) + 관리비</td></tr>
+            <tr><th scope="row">월세</th><td>월세 + 관리비 + 보증금 기회비용</td></tr>
+            <tr class="hl"><th scope="row">판정</th><td>월 1만원 이내 차이는 '거의 같음'</td></tr>
+          </tbody>
+        </table>
+        <p class="foot-note">기회비용은 보증금을 예금에 넣었다면 받았을 이자입니다. 세금·이사비·복비는 넣지 않았습니다.</p>
+      </div>
+      <div class="table-wrap card">
+        <table class="tbl">
+          <caption>② 갈아타기 — 손익분기</caption>
+          <thead><tr><th scope="col">항목</th><th scope="col">뜻</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">절감 이자</th><td>기존 총이자 − 신규 총이자</td></tr>
+            <tr><th scope="row">비용</th><td>중도상환수수료 + 부대비용</td></tr>
+            <tr class="hl"><th scope="row">손익분기</th><td>매달 줄어든 이자를 쌓아 비용을 넘는 달</td></tr>
+            <tr><th scope="row">순이익</th><td>절감 이자 − 비용</td></tr>
+          </tbody>
+        </table>
+        <p class="foot-note">잔액이 줄면 이자 차이도 줄어듭니다. 그래서 회수 기간은 첫 달 절감액으로 나눈 값보다 깁니다.</p>
+      </div>
+    </div>
+    <div class="table-wrap card" style="margin-top:16px">
+      <table class="tbl">
+        <caption>③ 상환방식 — 같은 조건에서 무엇이 달라지나</caption>
+        <thead><tr><th scope="col">방식</th><th scope="col">매달 갚는 돈</th><th scope="col">총이자</th><th scope="col">어울리는 경우</th></tr></thead>
+        <tbody>
+          <tr class="hl"><th scope="row">원리금균등</th><td>매달 같음</td><td>중간</td><td>월 부담을 일정하게 두고 싶을 때</td></tr>
+          <tr><th scope="row">원금균등</th><td>초반 많고 점점 감소</td><td>가장 적음</td><td>초반 여유가 있고 총이자를 줄이고 싶을 때</td></tr>
+          <tr><th scope="row">만기일시</th><td>이자만, 만기에 원금</td><td>가장 많음</td><td>만기 상환 재원이 확실할 때 (DSR 부담은 큼)</td></tr>
+        </tbody>
+      </table>
+      <p class="foot-note">총이자는 원금균등 &lt; 원리금균등 &lt; 만기일시 순입니다. 다만 첫 달 부담은 반대 순서라, 현금 흐름을 함께 봐야 합니다.</p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="how">
+    <h2 class="sec-title">이 순서로 보면 됩니다</h2>
+    <p class="sec-sub">집을 구하는 중이면 ①, 이미 대출이 있으면 ②, 새 대출을 받기 전이면 ③부터 보세요.</p>
+    <ol class="steps">
+      <li><b>전월세는 '월 주거비'로 비교합니다</b> 전세는 목돈이 들고 월세는 매달 나갑니다. 성격이 달라 그대로 견주기 어려우니, 둘 다 월 단위 비용으로 바꿔 같은 저울에 올립니다.</li>
+      <li><b>손익분기 금리를 확인합니다</b> 전세대출 금리가 이 값보다 낮으면 전세, 높으면 월세가 유리합니다. 금리는 변동될 수 있으니 1%p 정도 움직였을 때도 계산해 보세요.</li>
+      <li><b>갈아타기는 비용을 먼저 봅니다</b> 이자 절감액이 커 보여도 중도상환수수료와 부대비용을 빼면 남는 것이 적을 수 있습니다. 회수 기간이 남은 기간보다 길면 이득이 없습니다.</li>
+      <li><b>상환방식은 현금 흐름과 함께 고릅니다</b> 총이자만 보면 원금균등이 유리하지만, 첫 달 부담이 20~30% 높습니다. DSR 심사도 초반 상환액 기준으로 봅니다.</li>
+      <li><b>계산 결과를 금융사에 그대로 들고 갑니다</b> 실제 금리·수수료·한도는 창구에서 정해집니다. 이 도구의 숫자로 조건을 비교하고, 최종 조건은 계약서로 확인하세요.</li>
+    </ol>
+  </section>
+
+  <section class="wrap section" id="faq">
+    <h2 class="sec-title">자주 묻는 질문</h2>
+    <p class="sec-sub">계산 방식과 한계에 대해 가장 많이 받는 질문입니다.</p>
+    <div class="faq">
+      <details class="qa" open>
+        <summary>전세와 월세 중 무엇이 유리한지 어떻게 판단하나요?</summary>
+        <div class="a"><p>전세는 <b>대출이자 + 보증금의 기회비용 + 관리비</b>를, 월세는 <b>월세 + 관리비 + 보증금의 기회비용</b>을 더해 월 실질 주거비로 비교합니다. 금액이 작은 쪽이 유리하고, 차이가 월 1만원 이내면 거의 같다고 봅니다. 기회비용은 그 돈을 예금에 넣었다면 받았을 이자입니다.</p></div>
+      </details>
+      <details class="qa">
+        <summary>손익분기 전세대출 금리가 무슨 뜻인가요?</summary>
+        <div class="a"><p>전세 주거비와 월세 주거비가 같아지는 전세대출 금리입니다. 실제 금리가 이보다 낮으면 전세, 높으면 월세가 유리합니다. 대출 비중이 0%면 비교할 대출이 없어 계산하지 않습니다.</p></div>
+      </details>
+      <details class="qa">
+        <summary>갈아타기 손익분기는 어떻게 계산하나요?</summary>
+        <div class="a"><p>기존 대출과 신규 대출의 상환 스케줄을 같은 조건으로 만들어 <b>매달 줄어드는 이자</b>를 누적하고, 그 합이 중도상환수수료와 부대비용을 넘는 달을 찾습니다. 잔액이 줄면 이자 차이도 줄어들기 때문에, 비용을 첫 달 절감액으로 나눈 값보다 회수 기간이 길게 나옵니다.</p></div>
+      </details>
+      <details class="qa">
+        <summary>중도상환수수료는 어떻게 넣어야 하나요?</summary>
+        <div class="a"><p>이 도구는 <b>남은 잔액 × 수수료율</b>로 계산합니다. 실제로는 대출 실행일부터 3년 이내 상환 시 부과되고 경과 기간에 따라 면제 폭이 달라지며, 상품·금융사별로 다릅니다. 은행 앱이나 상담에서 정확한 금액을 확인해 <b>부대비용</b>에 더해 주세요.</p></div>
+      </details>
+      <details class="qa">
+        <summary>DSR은 어떻게 계산하나요?</summary>
+        <div class="a"><p>연간 원리금 상환액을 연소득으로 나눈 비율입니다. 신규 대출의 1년차 원리금(만기일시는 이자 12개월 + 원금을 만기로 나눈 연 원금)에 기존 대출의 연간 원리금을 더합니다. 은행권 40%, 2금융권 50%를 참고 기준으로 표시하지만 실제 심사는 금융사·상품·지역, 스트레스 금리에 따라 달라집니다.</p></div>
+      </details>
+      <details class="qa">
+        <summary>원리금균등과 원금균등 중 무엇이 유리한가요?</summary>
+        <div class="a"><p>총이자는 원금균등이 적고, 첫 달 부담은 원리금균등이 낮습니다. 초반 현금 흐름이 빠듯하면 원리금균등, 여유가 있고 총이자를 줄이고 싶으면 원금균등이 맞습니다. 중도상환을 계획한다면 남은 원금이 빨리 줄어드는 원금균등이 유리한 경우가 많습니다.</p></div>
+      </details>
+      <details class="qa">
+        <summary>세금이나 취득세도 계산되나요?</summary>
+        <div class="a"><p>아니요. 이 도구는 주거비와 대출 상환만 봅니다. 취득세·재산세·종합부동산세, 전세보증금 반환보증료, 이사비·중개보수는 넣지 않았습니다. 세금은 보유 형태와 지역, 시점에 따라 크게 달라지므로 세무 상담이나 위택스·홈택스 계산을 따로 확인하세요.</p></div>
+      </details>
+      <details class="qa">
+        <summary>입력한 정보는 어디에 저장되나요?</summary>
+        <div class="a"><p>이 브라우저의 저장 공간(localStorage)에만 저장되고 서버로 전송되지 않습니다. 광고·추적 스크립트도 넣지 않았습니다. <b>초기화</b>로 언제든 지울 수 있고, 시크릿 모드에서는 창을 닫으면 사라집니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>에 적어 두었습니다.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="cta">
+      <div>
+        <h2>숫자를 확인했으면, 조건을 적어 두세요</h2>
+        <p>금리와 수수료는 창구에서 정해집니다. 계산 결과를 복사해 상담 때 그대로 보여 주면 같은 언어로 비교할 수 있습니다.</p>
+      </div>
+      <a class="btn btn-primary" href="guide.html">계산 기준 자세히 보기</a>
+    </div>
+  </section>
+</main>
+
+<!-- rv-verse:start (리차드 실무 & K-헤리티지 유니버스) -->
+<section class="rv-verse">
+  <div class="rv-verse__card">
+    <p class="rv-verse__eyebrow"><i aria-hidden="true"></i><span>리차드 실무 &amp; K-헤리티지 유니버스</span></p>
+    <h2 class="rv-verse__title">같이 쓰면 좋은 실무 도구</h2>
+    <p class="rv-verse__desc">회사와 집에서 반복되는 일을 줄이려고 직접 만든 무료 도구입니다. 서버로 보내는 값 없이 브라우저 안에서만 동작하고, 광고·추적 스크립트를 넣지 않았습니다.</p>
+    <ul class="rv-verse__grid">
+      <li><a href="https://ydnhayla.github.io/paycheck-lab/" rel="noopener noreferrer" target="_blank"><strong><span>월급계산소</span></strong><span>실수령액·퇴직금·연차 계산</span></a></li>
+      <li><a href="https://ydnhayla.github.io/cancel-guide/" rel="noopener noreferrer" target="_blank"><strong><span>해지바로</span></strong><span>구독 15종 공식 해지 링크</span></a></li>
+      <li><a href="https://ydnhayla.github.io/polite-no/" rel="noopener noreferrer" target="_blank"><strong><span>거절의 품격</span></strong><span>상황별 정중한 거절 멘트</span></a></li>
+      <li><a href="https://ydnhayla.github.io/pw-studio/" rel="noopener noreferrer" target="_blank"><strong><span>비밀번호 스튜디오</span></strong><span>사이트 규칙에 맞는 비밀번호</span></a></li>
+      <li><a href="https://ydnhayla.github.io/naming-rule/" rel="noopener noreferrer" target="_blank"><strong><span>파일명 규칙소</span></strong><span>팀 표준 파일명·폴더 규칙</span></a></li>
+      <li><a href="https://ydnhayla.github.io/dday-keeper/" rel="noopener noreferrer" target="_blank"><strong><span>만료일 지킴이</span></strong><span>기프티콘·쿠폰 D-Day 관리</span></a></li>
+      <li><a href="https://ydnhayla.github.io/exit-benefit-lab/" rel="noopener noreferrer" target="_blank"><strong><span>퇴직·실업급여 계산소</span></strong><span>퇴직금·실업급여·연차수당</span></a></li>
+      <li><a href="https://ydnhayla.github.io/year-end-tax-lab/" rel="noopener noreferrer" target="_blank"><strong><span>연말정산 미리계산소</span></strong><span>환급액·공제 한도·12월 절세</span></a></li>
+      <li><a href="https://ydnhayla.github.io/sub-audit-lab/" rel="noopener noreferrer" target="_blank"><strong><span>고정비·구독 누수 진단소</span></strong><span>새는 구독료 진단·해지 절약</span></a></li>
+      <li><a href="https://ydnhayla.github.io/loan-jeonse-lab/" rel="noopener noreferrer" target="_blank"><strong><span>전월세·대출 갈아타기 계산소</span><em class="rv-verse__now">여기</em></strong><span>전세 vs 월세·갈아타기 손익</span></a></li>
+    </ul>
+    <p class="rv-verse__more"><span>더 보기</span><a href="https://richard-automation.blogspot.com/" rel="noopener noreferrer" target="_blank">블로그 · 업무 자동화 실전 노트</a><a href="https://yongdonglee.gumroad.com/" rel="noopener noreferrer" target="_blank">Gumroad · 프롬프트·템플릿</a><a href="https://yongdonglee.itch.io/" rel="noopener noreferrer" target="_blank">itch.io · 게임 &amp; 에셋</a></p>
+    <p class="rv-verse__note">진행 중인 프로젝트 · 새 도구는 블로그에 먼저 소개합니다.</p>
+  </div>
+</section>
+<!-- rv-verse:end -->
+
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <div>
+      <a class="logo" href="index.html"><span class="mark" aria-hidden="true">전</span><span>전월세·대출 갈아타기 계산소</span></a>
+      <p class="footer-note"><strong>기준:</strong> 사용자가 입력한 값을 더하고 나누는 참고용 시뮬레이션입니다. 금리·수수료·DSR 기준은 금융사와 정책에 따라 달라지고, 실제 심사·세무·계약 조건과 다를 수 있습니다. 이 도구는 대출·계약을 권유하거나 중개하지 않습니다. 결정 전에 금융사 상담과 계약서를 확인하세요.</p>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">계산기</a>
+      <a href="guide.html">계산 기준</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/calc.js?v=1"></script>
+<script src="assets/js/app.js?v=1"></script>
+</body>
+</html>
